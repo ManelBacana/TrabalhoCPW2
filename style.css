@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --fundo: #12111b;
+    --painel: #211b2c;
+    --painel-claro: #2b233a;
+    --texto: #f2eafb;
+    --borda: #80699b;
+    --roxo: #73519a;
+    --dourado: #f2c66d;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fundo);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 4px 4px;
+    color: var(--texto);
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 2;
+}
+
+header {
+    padding: 24px 16px;
+    border-bottom: 4px solid var(--roxo);
+    background: #1b1726;
+    box-shadow: 0 6px 0 #09080e;
+    text-align: center;
+}
+
+header h1,
+header p {
+    margin: 8px 0;
+}
+
+header h1 {
+    color: var(--dourado);
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px #47305f;
+    text-transform: uppercase;
+}
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 24px auto;
+}
+
+.selecao,
+.cartao,
+.registro {
+    padding: 20px;
+    border: 4px solid var(--borda);
+    background: var(--painel);
+    box-shadow: 6px 6px 0 #09080e;
+}
+
+.selecao h2,
+.cartao h2,
+.registro h2 {
+    margin-top: 0;
+    color: var(--dourado);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.selecao label,
+.selecao select,
+.selecao button {
+    margin-right: 8px;
+}
+
+.selecao-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.selecao-opcoes {
+    flex: 1;
+}
+
+.imagem-personagem {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.imagem-personagem[hidden] {
+    display: none;
+}
+
+.imagem-cartao {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 12px auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+button,
+select {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 3px solid #bba1d9;
+    border-radius: 0;
+    font: 8px "Press Start 2P", "Courier New", monospace;
+}
+
+select {
+    background: #17131f;
+    color: var(--texto);
+}
+
+button {
+    background: var(--roxo);
+    box-shadow: 4px 4px 0 #0b0910;
+    color: #ffffff;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+button:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #0b0910;
+}
+
+button:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #0b0910;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    background: #51495d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.arena {
+    margin-top: 20px;
+}
+
+.cartoes,
+.acoes {
+    display: flex;
+    gap: 16px;
+}
+
+.cartao {
+    flex: 1;
+    background: var(--painel-claro);
+}
+
+.barra {
+    height: 20px;
+    margin: 8px 0 16px;
+    border: 3px solid #09080e;
+    background: #15121c;
+}
+
+.preenchimento {
+    height: 100%;
+}
+
+.vida {
+    background: #e34f61;
+}
+
+.energia {
+    background: #9c68dc;
+}
+
+.acoes {
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.registro {
+    min-height: 140px;
+}
+
+#registro {
+    max-height: 220px;
+    overflow-y: auto;
+    color: #ded0ec;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 88%;
+    }
+
+    .cartoes {
+        flex-direction: column;
+    }
+
+    .selecao-conteudo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .imagem-personagem {
+        align-self: center;
+        width: 150px;
+        height: 150px;
+    }
+
+    .imagem-cartao {
+        width: 120px;
+        height: 120px;
+    }
+
+    .selecao label,
+    .selecao select,
+    .selecao button {
+        display: block;
+        margin: 8px 0;
+    }
+
+    .acoes button {
+        flex: 1 1 140px;
+    }
+}

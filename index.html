@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena RPG</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Arena RPG</h1>
+        <p>Escolha seu personagem e ven&ccedil;a a batalha por turnos.</p>
+    </header>
+    
+    <main>
+        <section class="selecao" aria-labelledby="titulo-selecao">
+            <div class="selecao-conteudo">
+                <div class="selecao-opcoes">
+                    <h2 id="titulo-selecao">Escolha seu heroi</h2>
+                    <label for="classe-jogador">Classe:</label>
+                    <select id="classe-jogador">
+                        <option value="mago">Mago</option>
+                        <option value="cacador">Cacador</option>
+                        <option value="cavaleiro">Cavaleiro</option>
+                        <option value="guerreiro">Guerreiro</option>
+                    </select>
+                    <button id="iniciar" type="button">Iniciar batalha</button>
+                </div>
+                <img id="imagem-mago" class="imagem-personagem" src="assets/mago.png" alt="Ilustracao do mago">
+                <img id="imagem-guerreiro" class="imagem-personagem" src="assets/guerreiro.png" alt="Ilustracao do guerreiro" hidden>
+                <img id="imagem-cavaleiro" class="imagem-personagem" src="assets/cavaleiro.png" alt="Ilustracao do cavaleiro" hidden>
+                <img id="imagem-cacador" class="imagem-personagem" src="assets/cacador.png" alt="Ilustracao do cacador" hidden>
+            </div>
+        </section>
+
+        <section id="arena" class="arena" aria-label="Arena de batalha" hidden>
+            <div class="cartoes">
+                <article class="cartao">
+                    <h2 id="jogador-nome">Jogador</h2>
+                    <img id="jogador-imagem" class="imagem-cartao" src="assets/mago.png" alt="Ilustracao do personagem do jogador">
+                    <p id="jogador-vida">Vida</p>
+                    <div class="barra">
+                        <div id="jogador-vida-barra" class="preenchimento vida"></div>
+                    </div>
+                    <p id="jogador-energia">Energia</p>
+                    <div class="barra">
+                        <div id="jogador-energia-barra" class="preenchimento energia"></div>
+                    </div>
+                </article>
+
+                <article class="cartao">
+                    <h2 id="rival-nome">Rival</h2>
+                    <img id="rival-imagem" class="imagem-cartao" src="assets/cacador.png" alt="Ilustracao do personagem rival">
+                    <p id="rival-vida">Vida</p>
+                    <div class="barra">
+                        <div id="rival-vida-barra" class="preenchimento vida"></div>
+                    </div>
+                    <p id="rival-energia">Energia</p>
+                    <div class="barra">
+                        <div id="rival-energia-barra" class="preenchimento energia"></div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="acoes" aria-label="Acoes de combate">
+                <button id="atacar" type="button" disabled>Atacar</button>
+                <button id="defender" type="button" disabled>Defender</button>
+                <button id="especial" type="button" disabled>Especial</button>
+                <button id="reiniciar" type="button">Nova batalha</button>
+            </div>
+
+            <section class="registro" aria-labelledby="titulo-registro">
+                <h2 id="titulo-registro">Registro da batalha</h2>
+                <div id="registro" aria-live="polite"></div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
